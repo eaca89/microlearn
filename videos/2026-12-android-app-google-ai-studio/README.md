@@ -1,6 +1,6 @@
 # Google AI Studio: I Built a Real Android App (No Code)
 
-The prompt and the setup steps from the Microlearn video: ▶️ https://youtu.be/VIDEO_ID
+The prompt and the setup steps from the Microlearn video: ▶️ https://youtu.be/fsGogfk_TrA
 
 ## The prompt
 Paste this into Google AI Studio → Build → "Build an Android app" (Kotlin + Android SDK):
