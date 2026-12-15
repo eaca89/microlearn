@@ -11,6 +11,7 @@ Code, files and prompts from the videos on the **Microlearn** YouTube channel. E
 | Best Local LLM for 8GB VRAM (I Tested 5 on My RTX 4060) | [videos/local-llm-8gb-vram-test](videos/local-llm-8gb-vram-test) |
 | Best Local AI Model: 4GB vs 8GB vs 16GB GPUs Explained (cheat sheet) | [videos/2026-11-best-local-ai-model-gpu](videos/2026-11-best-local-ai-model-gpu) |
 | Google AI Studio: I Built a Real Android App (No Code) | [videos/2026-12-android-app-google-ai-studio](videos/2026-12-android-app-google-ai-studio) |
+| Mac Mini vs Mac Studio for Local AI: Which Memory to Buy (buy-checker sheet) | [videos/2026-12-mac-mini-local-ai](videos/2026-12-mac-mini-local-ai) |
 
 ## Skills
 | Skill | Folder |

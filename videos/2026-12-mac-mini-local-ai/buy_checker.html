@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mac buy-checker for local AI</title>
+<meta name="viewport" content="width=1280">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #F5F5F7; font-family: -apple-system, "Segoe UI", Inter, Arial, sans-serif; color: #1D1D1F; width: 1280px; }
+.wrap { margin: 24px 40px; background: #fff; border: 1px solid #D2D2D7; border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.06); overflow: hidden; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 34px; border-bottom: 1px solid #E5E5EA; }
+.top h1 { font-size: 34px; letter-spacing: -.5px; }
+.top .tag { font-size: 18px; font-weight: 700; color: #0B7A6E; background: #E3F7F4; border-radius: 10px; padding: 6px 14px; }
+.inputs { display: flex; gap: 28px; padding: 20px 34px 4px; }
+.in { display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 600; }
+.in .n { width: 34px; height: 34px; border-radius: 50%; background: #1D1D1F; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 19px; }
+select { font: inherit; font-size: 24px; font-weight: 700; padding: 8px 14px; border: 2px solid #E0B400; background: #FFF4B8; border-radius: 10px; color: #1D1D1F; }
+.math { display: flex; align-items: center; gap: 14px; padding: 16px 28px; margin: 14px 34px 4px; background: #F5F5F7; border-radius: 14px; font-size: 21px; }
+.math b { font-size: 24px; }
+.math .op { color: #6E6E73; font-size: 24px; }
+.math .need { margin-left: auto; display: flex; align-items: baseline; gap: 10px; }
+.math .need b { font-size: 38px; color: #0071E3; }
+table { width: calc(100% - 68px); margin: 12px 34px 8px; border-collapse: collapse; font-size: 21px; }
+th { text-align: left; font-size: 17px; color: #6E6E73; font-weight: 600; padding: 8px 12px; border-bottom: 2px solid #E5E5EA; text-transform: uppercase; letter-spacing: .5px; }
+td { padding: 11px 12px; border-bottom: 1px solid #EFEFF2; }
+td.c, th.c { text-align: center; }
+.opt { display: inline-block; padding: 3px 10px; margin: 0 3px; border-radius: 8px; border: 1px solid #D2D2D7; color: #A1A1A6; font-weight: 600; }
+.opt.ok { border-color: #0071E3; color: #0071E3; }
+.opt.pick { background: #0071E3; color: #fff; border-color: #0071E3; }
+.yes { color: #0B7A6E; font-weight: 700; } .no { color: #D70015; font-weight: 700; }
+.spd { font-weight: 800; font-size: 24px; }
+.foot { padding: 6px 34px 18px; font-size: 16px; color: #6E6E73; line-height: 1.5; }
+</style></head><body>
+<div class="wrap">
+  <div class="top"><h1>Mac buy-checker for local AI</h1><span class="tag">FREE · MICROLEARN</span></div>
+  <div class="inputs">
+    <label class="in" id="in1"><span class="n">1</span>Model you want (4-bit) <select id="model"></select></label>
+    <label class="in" id="in2"><span class="n">2</span>Chat length <select id="chat"></select></label>
+  </div>
+  <div class="math" id="math"></div>
+  <table id="tbl"><thead><tr><th>Mac</th><th class="c">Reads</th><th>Memory you can order</th><th class="c">Fits?</th><th class="c">Top speed</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="foot">Memory you need = (model file + chat memory) ÷ 0.75: macOS lets the graphics part use about 75 %. Top speed ≈ bandwidth ÷ model size,
+  a ceiling (real speed is lower). Chat memory = tokens × 64 KB (measured on a ~27B model). Sizes and speeds are estimates; bandwidths are Apple's specs, Dec 2026.</div>
+</div>
+<script>
+const D = {"models": [["8B", 5], ["14B", 9], ["27B", 16], ["32B", 20], ["70B", 40]], "chats": [["Short · 8K tokens", 8192], ["Long · 32K tokens", 32768], ["Very long · 100K tokens", 100000]], "kb": 64, "share": 0.75, "macs": [{"name": "Mac mini", "chip": "M6", "bw": 170, "opts": [16, 24, 32], "maxgb": 32}, {"name": "Mac mini", "chip": "M5 Pro", "bw": 307, "opts": [24, 48, 64], "maxgb": 64}, {"name": "Mac Studio", "chip": "M5 Max", "bw": 614, "opts": null, "maxgb": 128}, {"name": "Mac Studio", "chip": "M5 Ultra", "bw": 1200, "opts": null, "maxgb": 512}], "defModel": "27B", "defChat": "Very long · 100K tokens"};
+const $ = id => document.getElementById(id);
+D.models.forEach(([m, gb]) => $('model').add(new Option(`${m} model · ${gb} GB file`, m)));
+D.chats.forEach(([c]) => $('chat').add(new Option(c, c)));
+$('model').value = D.defModel; $('chat').value = D.defChat;
+function run() {
+  const gb = D.models.find(m => m[0] === $('model').value)[1], tok = D.chats.find(c => c[0] === $('chat').value)[1];
+  const chat = Math.round(tok * D.kb / 1024 / 1024 * 10) / 10, need = Math.ceil((gb + chat) / D.share);
+  $('math').innerHTML = `<span>Model file <b>${gb} GB</b></span><span class="op">+</span><span>chat memory <b>${chat} GB</b></span><span class="op">÷</span>
+    <span><b>0.75</b> (macOS share)</span><span class="need" id="needrow">Memory you need <b id="need">${need} GB</b></span>`;
+  $('rows').innerHTML = D.macs.map((m, i) => {
+    const fits = need <= m.maxgb, pick = m.opts ? m.opts.find(o => o >= need) : null;
+    const mem = m.opts ? m.opts.map(o => `<span class="opt ${o === pick ? 'pick' : o >= need ? 'ok' : ''}">${o} GB</span>`).join('') : `up to ${m.maxgb} GB`;
+    return `<tr id="mac${i}"><td><b>${m.name}</b> · ${m.chip}</td><td class="c">${m.bw.toLocaleString('en-US')} GB/s</td><td>${mem}</td>
+      <td class="c ${fits ? 'yes' : 'no'}">${fits ? '✓ Yes' : '✗ No'}</td><td class="c spd">${fits ? '~' + Math.floor(m.bw / gb) + ' tok/s' : '—'}</td></tr>`; }).join('');
+}
+$('model').onchange = $('chat').onchange = run; run();
+</script></body></html>
