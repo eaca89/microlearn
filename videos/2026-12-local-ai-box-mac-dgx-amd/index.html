@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local AI box payback calculator · Microlearn</title>
+<meta name="description" content="How many months until a local AI box pays for itself against your AI plan, power included.">
+<style>
+:root{--bg:#0B0D13;--card:#171B25;--line:#2C3444;--text:#F4F6FA;--dim:#A9B2C3;--teal:#2DD4BF;--orange:#FF9A3C;--red:#FF6B6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.5 "Space Grotesk",system-ui,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 16px 56px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 8px;text-wrap:balance}
+.lead{margin:0 0 28px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
+fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+legend,label.t{display:block;padding:0;margin:0 0 8px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+button{font:inherit;font-size:16px;color:var(--text);background:#10141D;border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
+button:hover{border-color:var(--dim)}
+button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.num{display:flex;align-items:center;gap:8px;background:#10141D;border:1px solid var(--line);border-radius:10px;padding:0 14px}
+.num:focus-within{border-color:var(--teal)}
+.num span{color:var(--dim);white-space:nowrap}
+input{font:inherit;font-size:22px;font-weight:600;color:var(--text);background:none;border:0;outline:0;width:100%;min-width:0;padding:10px 0}
+.out{display:flex;flex-direction:column;justify-content:center}
+.big{font-size:clamp(56px,10vw,92px);font-weight:700;line-height:1;color:var(--teal);font-variant-numeric:tabular-nums}
+.big.long{color:var(--orange)} .big.never{color:var(--red);font-size:clamp(40px,7vw,60px)}
+.unit{font-size:24px;font-weight:600;margin:6px 0 18px}
+dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0;border-top:1px solid var(--line);padding-top:16px}
+dt{color:var(--dim)} dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.note{color:var(--dim);font-size:16px;margin:24px 0 0;max-width:70ch}
+@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding-top:28px}}
+</style>
+</head>
+<body>
+<main>
+<h1>When does a local AI box pay for itself?</h1>
+<p class="lead">Put in your plan and the box you're looking at. Power is included.</p>
+<div class="grid">
+  <form class="card" id="f">
+    <fieldset><legend id="lp">Your AI plan</legend>
+      <div class="chips" id="plans"><button type="button" data-plan="20">$20</button><button type="button" data-plan="100">$100</button><button type="button" data-plan="200">$200</button></div>
+      <div class="num"><span>$</span><input id="plan" type="number" inputmode="decimal" min="0" step="any" value="200" aria-labelledby="lp"><span>a month</span></div>
+    </fieldset>
+    <fieldset><legend id="lb">The box</legend>
+      <div class="chips" id="boxes"><button type="button" data-price="3999" data-power="6">AMD</button><button type="button" data-price="5099" data-power="7">Mac Studio</button><button type="button" data-price="6950" data-power="8.5">DGX Spark</button></div>
+      <div class="num"><span>$</span><input id="price" type="number" inputmode="decimal" min="0" step="any" value="5099" aria-labelledby="lb"><span>once</span></div>
+    </fieldset>
+    <label class="t" for="power">Power cost</label>
+    <div class="num"><span>$</span><input id="power" type="number" inputmode="decimal" min="0" step="any" value="7"><span>a month</span></div>
+  </form>
+  <section class="card out" aria-live="polite">
+    <div class="big" id="big"></div><div class="unit" id="unit"></div>
+    <dl><dt>Plan you'd stop paying</dt><dd id="o1"></dd><dt>Power for the box</dt><dd id="o2"></dd><dt>What you really save</dt><dd id="o3"></dd></dl>
+  </section>
+</div>
+<p class="note">Months = box price ÷ (plan − power). Box prices are US list prices for the 128 GB versions, checked December 21, 2026. Power is our estimate for about 8 hours of use a day at $0.15 per kWh. Prices move, so type in your own. This counts money only: the cloud models still score higher, and the box keeps your files at home.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const usd = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+// months to pay back; null when power costs as much as the plan (it never pays back)
+function payback(plan, price, power) { const save = plan - power; return save > 0 ? price / save : null; }
+function draw() {
+  const read = id => Math.max(0, parseFloat($(id).value) || 0);
+  const plan = read('plan'), price = read('price'), power = read('power'), m = payback(plan, price, power);
+  const big = $('big'); big.className = 'big' + (m === null ? ' never' : m > 60 ? ' long' : '');
+  big.textContent = m === null ? 'Never' : Math.round(m).toLocaleString('en-US');
+  $('unit').textContent = m === null ? 'power costs as much as the plan' : (Math.round(m) === 1 ? 'month' : 'months') + (m >= 24 ? ', about ' + (m / 12).toFixed(m < 120 ? 1 : 0) + ' years' : '');
+  $('o1').textContent = usd(plan) + ' a month'; $('o2').textContent = usd(power) + ' a month'; $('o3').textContent = usd(plan - power) + ' a month';
+  document.querySelectorAll('[data-plan]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.plan === plan));
+  document.querySelectorAll('[data-price]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.price === price));
+}
+$('f').addEventListener('input', draw);
+$('f').addEventListener('submit', e => e.preventDefault());
+document.querySelectorAll('[data-plan]').forEach(b => b.onclick = () => { $('plan').value = b.dataset.plan; draw(); });
+document.querySelectorAll('[data-price]').forEach(b => b.onclick = () => { $('price').value = b.dataset.price; $('power').value = b.dataset.power; draw(); });
+draw();
+</script>
+</body>
+</html>
