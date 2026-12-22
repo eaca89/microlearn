@@ -12,4 +12,4 @@ Months = box price ÷ (plan − power). The prices are US list prices for the 12
 
 It runs in your browser. Nothing you type is sent or saved. You can also download `index.html` and open it offline.
 
-Video: coming soon on the [Microlearn channel](https://www.youtube.com/channel/UCeuNfb2Ng20RYw8qEkUut0A).
+Video: [DGX Spark vs Mac Studio vs AMD for Local AI: Which to Buy](https://youtu.be/ulIFopqvbiQ)
