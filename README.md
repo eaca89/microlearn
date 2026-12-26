@@ -15,6 +15,7 @@ Code, files and prompts from the videos on the **Microlearn** YouTube channel. E
 | Local AI on a 16GB Mac Mini: Why It Works (find-your-Mac sheet) | [videos/2026-12-local-ai-16gb-mac](videos/2026-12-local-ai-16gb-mac) |
 | Vibe coding in six stages (roadmap PDF + prompts) | [videos/2026-12-vibe-coding-roadmap](videos/2026-12-vibe-coding-roadmap) |
 | [DGX Spark vs Mac Studio vs AMD for Local AI: Which to Buy](https://youtu.be/ulIFopqvbiQ) (payback calculator) | [videos/2026-12-local-ai-box-mac-dgx-amd](videos/2026-12-local-ai-box-mac-dgx-amd) |
+| Mac Mini vs Old Office PC for Local AI: 5 Cheap Computers (used PC checklist) | [videos/2026-12-cheap-local-ai-computers](videos/2026-12-cheap-local-ai-computers) |
 
 ## Skills
 | Skill | Folder |

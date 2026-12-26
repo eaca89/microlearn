@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheap local AI computer: parts and used-listing checklist · Microlearn</title>
+<meta name="description" content="Five cheap computers for local AI, the parts each one needs, and what to check in a used listing before you pay.">
+<style>
+:root{--bg:#0B0D13;--card:#171B25;--line:#2C3444;--text:#F4F6FA;--dim:#A9B2C3;--teal:#2DD4BF;--orange:#FF9A3C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.5 "Space Grotesk",system-ui,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 16px 56px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 8px;text-wrap:balance}
+h2{font-size:24px;line-height:1.25;margin:0 0 14px}
+.lead{margin:0 0 28px;color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid .card{margin:0}
+.grid{margin:0 0 20px}
+label{display:grid;grid-template-columns:26px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+h2+label{border-top:0;padding-top:0}
+label:last-child{padding-bottom:0}
+input{appearance:none;width:26px;height:26px;margin:1px 0 0;border:2px solid var(--dim);border-radius:7px;background:#10141D;cursor:pointer}
+input:checked{background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0D13' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l5 5 9-11'/%3E%3C/svg%3E") center/20px no-repeat;border-color:var(--teal)}
+input:checked+span{color:var(--dim)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+small{display:block;color:var(--dim);font-size:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top}
+th{border-top:0;color:var(--dim);font-weight:600;font-size:16px;padding-top:0}
+td:nth-child(2),td:nth-child(3){white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{color:var(--dim);font-size:16px;margin:24px 0 0;max-width:72ch}
+@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding-top:28px}table{min-width:0}tr{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:12px 0;border-top:1px solid var(--line)}tr:first-child{display:none}td{border:0;padding:0}td:first-child{grid-column:1/-1;font-weight:600}td:nth-child(3){text-align:right}td:last-child{grid-column:1/-1;color:var(--dim);font-size:16px}}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#999;break-inside:avoid}small,.lead,.note,th,input:checked+span{color:#333}}
+</style>
+</head>
+<body>
+<main>
+<h1>Before you buy a used PC for local AI</h1>
+<p class="lead">Go through the listing with this open. If the seller can't answer one of these, ask before you pay.</p>
+
+<section class="card"><h2>Any used PC</h2>
+<label><input type="checkbox"><span>It comes with at least 32 GB of memory<small>Read the listing text, not only the title. Many ship with 8 or 16.</small></span></label>
+<label><input type="checkbox"><span>There's a photo of it running, with the memory shown on screen</span></label>
+<label><input type="checkbox"><span>A drive is included<small>Some cheap listings have none. You want about 50 GB free, on an SSD.</small></span></label>
+<label><input type="checkbox"><span>You can return it</span></label>
+</section>
+
+<div class="grid">
+<section class="card"><h2>Adding the $100 card (GTX 1070)</h2>
+<label><input type="checkbox"><span>It's a full-size tower<small>"SFF", "Slim", "Mini" and "Micro" are too small.</small></span></label>
+<label><input type="checkbox"><span>The power supply has a spare 8-pin PCIe plug<small>Some versions of the card need a second plug. Check yours.</small></span></label>
+<label><input type="checkbox"><span>The card fits: about 27 cm (10.5 in) long and two slots wide<small>Some versions are longer.</small></span></label>
+<label><input type="checkbox"><span>The seller shows the card working in a PC</span></label>
+</section>
+<section class="card"><h2>Buying the old workstation</h2>
+<label><input type="checkbox"><span>It has 48 GB of memory or more<small>32 GB isn't enough to run the model this way.</small></span></label>
+<label><input type="checkbox"><span>If you have to add memory, you know which type it takes<small>Many of these use server memory, which won't work in a normal PC.</small></span></label>
+<label><input type="checkbox"><span>You have room for it, and shipping is in the price<small>These towers are big and heavy.</small></span></label>
+</section>
+</div>
+
+<section class="card"><h2>Building with the server card (Tesla P100)</h2>
+<label><input type="checkbox"><span>A big tower with a strong power supply<small>The card alone can use up to 250 watts.</small></span></label>
+<label><input type="checkbox"><span>The PCIe version of the card, 16 GB<small>There's a 12 GB one too, and an SXM2 one that won't fit a PC.</small></span></label>
+<label><input type="checkbox"><span>A blower fan and a mount that fits this card<small>It has no fan of its own.</small></span></label>
+<label><input type="checkbox"><span>The power adapter made for this card<small>Its plug looks like a graphics card plug but is wired differently.</small></span></label>
+<label><input type="checkbox"><span>"Above 4G Decoding" in the PC's startup menu<small>Look up the PC's model before you buy it.</small></span></label>
+<label><input type="checkbox"><span>A way to see a picture<small>A second cheap card, or a monitor port on the PC itself. This card has none.</small></span></label>
+</section>
+
+<section class="card"><h2>The five computers</h2>
+<div class="scroll"><table>
+<tr><th>Computer</th><th>Price</th><th>One page</th><th>Where the time comes from</th></tr>
+<tr><td>Old office PC, 32 GB, no card</td><td>about $195</td><td>about 60 s</td><td>Measured on a similar PC</td></tr>
+<tr><td>Old Xeon workstation, no card</td><td>about $400</td><td>about 35 s</td><td>Measured, with 80 GB of memory</td></tr>
+<tr><td>Office tower + GTX 1070</td><td>$300–360</td><td>about 30 s</td><td>My estimate, not measured yet</td></tr>
+<tr><td>Big tower + Tesla P100</td><td>$565–760</td><td>about 14 s</td><td>Measured in a much stronger PC</td></tr>
+<tr><td>Mac Mini M6, 16 GB</td><td>$899</td><td>about 17 s</td><td>Measured</td></tr>
+</table></div>
+<p class="note">Prices checked December 25, 2026, and used prices move fast. The $195 and $400 are asking prices, $899 is the list price, and the two builds are my own sums of the parts. Workstations near $400 often come with 32 GB, so 48 GB may cost you more. The measured times come from published tests, and I didn't run these machines myself. The model in all of them is Qwen 4 35B-A3B, and the Mac runs a more compressed copy of it.</p>
+</section>
+</main>
+</body>
+</html>
